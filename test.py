@@ -8,7 +8,7 @@ three_combos = (list(itertools.product('123456',repeat=3)))
 hands = []
 for combo in three_combos:
     hand = np.zeros((6,1))
-    for i in xrange(len(combo)):
+    for i in range(len(combo)):
         hand[int(combo[i])-1,0] += 1
     non_zeros = np.nonzero(hand)
 #    print hand
@@ -22,6 +22,6 @@ for combo in three_combos:
 
 counter = collections.Counter(hands)
 
-print counter.values()
-print counter.keys()
+print(list(counter.values()))
+print(list(counter.keys()))
 

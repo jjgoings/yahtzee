@@ -4,7 +4,7 @@ import sys
 def main():
     """Main entry point."""
     game = Game()
-    print game.score
+    print(game.score)
 
 
 def function():
