@@ -14,7 +14,7 @@ class State():
         self.TRoll   = (1.0/self.nstates)*np.ones((self.nstates,self.nstates))
         self.THold   = np.eye(self.nstates,self.nstates)
         ScoreMatrix  = np.zeros((self.nstates,self.nstates))
-        for i in xrange(nstates):
+        for i in range(nstates):
             ScoreMatrix[:,i] = (i+1)*np.ones((self.nstates))
         self.ScoreMat = ScoreMatrix
         self.score = np.dot(self.Vec.T,np.dot(self.ScoreMat,self.Vec))
@@ -39,14 +39,14 @@ class State():
         scoreHold = self.evalScore('Hold')
         scoreRoll = self.evalScore('Roll')
         if self.score >= scoreRoll:
-           print self.score
-           print scoreRoll
+           print(self.score)
+           print(scoreRoll)
            action = 'Hold'
         elif self.score < scoreRoll:
-           print self.score
-           print scoreRoll
+           print(self.score)
+           print(scoreRoll)
            action = 'Roll'
-        print action          
+        print(action)          
 
 
 

@@ -51,16 +51,16 @@ class Dice:
         # NVec updates reward vector based on number of rolls
         # if we only rolled once, NVec would remain reward vector
         NVec = np.copy(self.reward_vector)
-        for turn in xrange(self.num_turns_left):
+        for turn in range(self.num_turns_left):
             expected_value_Roll = np.dot(self.trans_roll,NVec)
             expected_value_Hold = np.dot(self.trans_hold,NVec)
-            for i in xrange(self.num_faces):
+            for i in range(self.num_faces):
                 NVec[i] = max(expected_value_Hold[i],\
                               expected_value_Roll[i])
         return np.mean(NVec) 
 
     def play_game(self):
-        for roll in xrange(self.num_turns):
+        for roll in range(self.num_turns):
             # since num_turns_left = num_turns, decrement by 1
             # at the top because this is our first roll
             self.num_turns_left -= 1
@@ -84,19 +84,19 @@ if __name__ == '__main__':
     num_rolls = 2
     Hand = []
     # Dice(num_faces,num_rolls)
-    for dice in xrange(num_dice):
+    for dice in range(num_dice):
         Hand.append(Dice(num_faces,num_rolls))
-    for game in xrange(num_games):
+    for game in range(num_games):
         for dice in enumerate(Hand):
             score += dice[1].play_game()
 
         if (game != 0 and game % 10000 == 0):
             avg_score = score/(game+1) 
-            print game, avg_score
+            print(game, avg_score)
             
     avg_score = score/num_games    
     
-    print num_games, avg_score
+    print(num_games, avg_score)
     
     
     

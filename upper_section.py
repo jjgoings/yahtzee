@@ -36,7 +36,7 @@ class State:
         self.state_matrix[I,dice] = 1.0 
 
     def roll_all(self):
-        for dice in xrange(self.num_dice):
+        for dice in range(self.num_dice):
             self.roll(dice)
         self.rolls_left -= 1
 
@@ -63,7 +63,7 @@ class State:
         return np.eye(1,self.num_faces,number)
 
     def populate_expected_outcome(self):
-        for face in xrange(self.num_faces): 
+        for face in range(self.num_faces): 
             outcome = self.num_dice*self.probability()
             self.expected_outcome.append(outcome)
 
@@ -90,9 +90,9 @@ class State:
                             best_outcome = reward
                             best_strategy = strategy + 1
                             best_action = self.permutations[idx]
-        print "You could expect a score of: ", best_outcome
-        print "If you go for your: ", best_strategy
-        print "So hold/roll these: ", best_action
+        print("You could expect a score of: ", best_outcome)
+        print("If you go for your: ", best_strategy)
+        print("So hold/roll these: ", best_action)
             
                 
 
@@ -102,8 +102,8 @@ if __name__ == '__main__':
    my_hand = State()
    my_hand.roll_all()
    my_hand.enumerate_states()
-   print my_hand.state_matrix
-   print "You have %s rolls left" % my_hand.rolls_left
+   print(my_hand.state_matrix)
+   print("You have %s rolls left" % my_hand.rolls_left)
    my_hand.choose_strategy()
    
 
